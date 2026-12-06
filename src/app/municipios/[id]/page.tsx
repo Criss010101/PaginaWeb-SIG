@@ -46,7 +46,6 @@ async function MunicipalityDetailContent({ params }: { params: Promise<{ id: str
     <MunicipalityDetailView
       municipality={municipality}
       departmentStats={departmentStats}
-      methodology={stats.methodology}
       nationalTotals={stats.totals}
     />
   );

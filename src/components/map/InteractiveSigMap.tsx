@@ -240,6 +240,7 @@ export function InteractiveSigMap({ municipalities, rasterMetadata }: Interactiv
   // Inicializa MapLibre GL JS una única vez
   useEffect(() => {
     if (!mapContainerRef.current) return;
+    const container = mapContainerRef.current;
     ensurePmtilesAndWorker();
 
     const origin = window.location.origin;
@@ -554,7 +555,7 @@ export function InteractiveSigMap({ municipalities, rasterMetadata }: Interactiv
     };
 
     const map = new maplibregl.Map({
-      container: mapContainerRef.current,
+      container,
       style,
       center: BOLIVIA_CENTER,
       zoom: BOLIVIA_ZOOM,
@@ -567,6 +568,12 @@ export function InteractiveSigMap({ municipalities, rasterMetadata }: Interactiv
     mapRef.current = map;
     map.addControl(new maplibregl.NavigationControl(), "top-right");
     map.addControl(new maplibregl.ScaleControl({ maxWidth: 120, unit: "metric" }), "bottom-left");
+
+    // Ajusta el lienzo cuando la tarjeta cambia de altura con el layout
+    const resizeObserver = new ResizeObserver(() => {
+      map.resize();
+    });
+    resizeObserver.observe(container);
 
     map.on("load", () => {
       setMapReady(true);
@@ -681,6 +688,7 @@ export function InteractiveSigMap({ municipalities, rasterMetadata }: Interactiv
     });
 
     return () => {
+      resizeObserver.disconnect();
       popupRef.current?.remove();
       map.remove();
       mapRef.current = null;
@@ -1116,9 +1124,9 @@ export function InteractiveSigMap({ municipalities, rasterMetadata }: Interactiv
         {/* Lienzo central MapLibre */}
         <section
           aria-label="Mapa interactivo de Bolivia"
-          className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-xs lg:col-span-6 dark:border-slate-800 dark:bg-slate-900"
+          className="relative flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-xs lg:col-span-6 lg:min-h-[680px] dark:border-slate-800 dark:bg-slate-900"
         >
-          <div ref={mapContainerRef} className="h-[540px] w-full lg:h-[680px]" />
+          <div ref={mapContainerRef} className="h-[540px] w-full lg:h-auto lg:flex-1" />
 
           {!mapReady && (
             <div className="absolute inset-0 flex items-center justify-center bg-slate-100/80 text-sm text-slate-700 dark:bg-slate-950/80 dark:text-slate-300">
@@ -1266,24 +1274,6 @@ export function InteractiveSigMap({ municipalities, rasterMetadata }: Interactiv
                   </dd>
                 </div>
               </dl>
-
-              <div className="mt-3 space-y-1 rounded-lg border border-slate-200 p-2.5 text-[11px] dark:border-slate-800">
-                <p className="font-semibold text-slate-700 dark:text-slate-300">
-                  Componentes normalizados (40/35/25)
-                </p>
-                <div className="flex justify-between font-mono">
-                  <span>NORM_FUEGO (40%):</span>
-                  <span>{selectedMunicipality.NORM_FUEGO.toFixed(4)}</span>
-                </div>
-                <div className="flex justify-between font-mono">
-                  <span>NORM_POB (35%):</span>
-                  <span>{selectedMunicipality.NORM_POB.toFixed(4)}</span>
-                </div>
-                <div className="flex justify-between font-mono">
-                  <span>NORM_VULN (25%):</span>
-                  <span>{selectedMunicipality.NORM_VULN.toFixed(4)}</span>
-                </div>
-              </div>
 
               <div className="mt-3 flex flex-col gap-2">
                 <Link

@@ -111,7 +111,7 @@ export function PlatformOverview({
               </span>
             </div>
             <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
-              Análisis territorial de focos de calor y riesgo municipal en Bolivia
+              Plataforma interactiva para el análisis territorial de focos de calor y riesgo municipal en Bolivia
             </h1>
           </div>
 
@@ -310,7 +310,6 @@ export function PlatformOverview({
 
       {/* Top 10 tabla */}
       <TopMunicipalitiesTable municipalities={municipalities} />
-
     </div>
   );
 }

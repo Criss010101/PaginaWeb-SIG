@@ -20,21 +20,14 @@ import type { MunicipalityFeatureRecord } from "@/types/municipality";
 interface MunicipalityDetailViewProps {
   municipality: MunicipalityFeatureRecord;
   departmentStats: DepartmentStats | null;
-  methodology: NationalStatistics["methodology"];
   nationalTotals: NationalStatistics["totals"];
 }
 
 export function MunicipalityDetailView({
   municipality: m,
   departmentStats,
-  methodology,
   nationalTotals,
 }: MunicipalityDetailViewProps) {
-  const contribFuego = 100 * methodology.weights.fuego * m.NORM_FUEGO;
-  const contribPob = 100 * methodology.weights.poblacion * m.NORM_POB;
-  const contribVuln = 100 * methodology.weights.vulnerabilidad * m.NORM_VULN;
-  const formulaSum = contribFuego + contribPob + contribVuln;
-
   const comparisonData = [
     {
       indicador: "Índice riesgo",
@@ -55,8 +48,6 @@ export function MunicipalityDetailView({
       Nacional: nationalTotals.pctPobrezaPromedio,
     },
   ];
-
-  const allShapefileFields = Object.entries(m).filter(([k]) => !k.startsWith("_"));
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
@@ -159,59 +150,8 @@ export function MunicipalityDetailView({
         </article>
       </div>
 
-      {/* Fórmula documentada + Gráfico comparativo */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/60">
-          <div className="mb-3 flex items-center gap-2">
-            <Calculator
-              className="h-4 w-4 text-emerald-700 dark:text-emerald-400"
-              aria-hidden="true"
-            />
-            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-              Cálculo y desglose de la fórmula original
-            </h2>
-          </div>
-
-          <div className="space-y-2 rounded-lg bg-slate-50 p-3.5 font-mono text-xs dark:bg-slate-950/70">
-            <div className="flex justify-between gap-2">
-              <span>
-                DENS_FOCOS = {m.Join_Count} / {m.AREA_KM2.toFixed(2)} km²
-              </span>
-              <strong>{m.DENS_FOCOS.toFixed(6)}</strong>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span>NORM_FUEGO (peso 40%):</span>
-              <span>
-                {m.NORM_FUEGO.toFixed(6)} → +{contribFuego.toFixed(2)} pts
-              </span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span>NORM_POB (peso 35%):</span>
-              <span>
-                {m.NORM_POB.toFixed(6)} → +{contribPob.toFixed(2)} pts
-              </span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span>NORM_VULN (peso 25%):</span>
-              <span>
-                {m.NORM_VULN.toFixed(6)} → +{contribVuln.toFixed(2)} pts
-              </span>
-            </div>
-            <div className="flex justify-between gap-2 border-t border-slate-200 pt-2 font-semibold text-emerald-800 dark:border-slate-800 dark:text-emerald-300">
-              <span>IND_RIESGO almacenado (fórmula = {formulaSum.toFixed(2)}):</span>
-              <span>
-                {m.IND_RIESGO.toFixed(6)} ({m.NIV_RIESGO})
-              </span>
-            </div>
-          </div>
-
-          <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-            Fórmula documentada: <code className="font-mono">{methodology.indRiesgo}</code>. Se
-            conserva el valor exacto almacenado en{" "}
-            <code className="font-mono">Municipios_Riesgo.dbf</code>.
-          </p>
-        </section>
-
+      {/* Gráfico comparativo */}
+      <div className="grid grid-cols-1 gap-6">
         <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/60">
           <h2 className="mb-1 text-base font-semibold text-slate-900 dark:text-slate-100">
             Contexto frente al promedio departamental y nacional
@@ -248,31 +188,6 @@ export function MunicipalityDetailView({
         </section>
       </div>
 
-      {/* Todos los 46 atributos originales */}
-      <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900/60">
-        <div className="border-b border-slate-200 px-6 py-4 dark:border-slate-800">
-          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-            Registro íntegro de atributos del shapefile ({allShapefileFields.length} campos)
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Se muestran todos los campos conservados del archivo original sin descartar columnas.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 divide-y divide-slate-100 md:grid-cols-2 md:divide-y-0 dark:divide-slate-800">
-          {allShapefileFields.map(([key, val]) => (
-            <div
-              key={key}
-              className="flex items-center justify-between gap-4 border-b border-slate-100 px-6 py-2.5 text-xs md:odd:border-r dark:border-slate-800"
-            >
-              <dt className="font-mono text-slate-500">{key}</dt>
-              <dd className="truncate text-right font-mono font-medium text-slate-900 dark:text-slate-100">
-                {val === "" ? "—" : String(val)}
-              </dd>
-            </div>
-          ))}
-        </div>
-      </section>
     </div>
   );
 }

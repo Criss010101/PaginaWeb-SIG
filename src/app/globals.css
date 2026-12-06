@@ -28,3 +28,99 @@ body {
     -apple-system,
     sans-serif;
 }
+
+/* ── Fondo ambiental: mapa de puntos, halos y brasas ─────────────────── */
+
+@keyframes dot-shimmer {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes priority-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes ambient-mesh {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.5;
+  }
+  33% {
+    transform: translate3d(3%, 2%, 0) scale(1.12);
+    opacity: 0.85;
+  }
+  66% {
+    transform: translate3d(-2%, -3%, 0) scale(1.06);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.5;
+  }
+}
+
+@keyframes ember-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  12%,
+  70% {
+    opacity: var(--ember-opacity, 0.4);
+  }
+  100% {
+    transform: translate3d(var(--ember-drift, 0px), -94vh, 0) scale(1.05);
+    opacity: 0;
+  }
+}
+
+.ambient-map {
+  filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.12));
+}
+
+.ambient-dot-layer {
+  animation: dot-shimmer 11s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.ambient-priority-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: priority-pulse 4.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.65));
+}
+
+.ambient-mesh {
+  animation: ambient-mesh 46s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-ember {
+  animation: ember-rise var(--ember-duration, 22s) linear var(--ember-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-dot-layer,
+  .ambient-priority-ring,
+  .ambient-mesh {
+    animation: none !important;
+  }
+
+  .ambient-ember {
+    display: none;
+  }
+}
