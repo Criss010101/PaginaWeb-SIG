@@ -124,3 +124,242 @@ body {
     display: none;
   }
 }
+
+/* ── Dinamismo de vistas (Modern Web Guidance) ───────────────────────── */
+
+:root {
+  color-scheme: light dark;
+  scroll-padding-top: 5.5rem;
+}
+
+/* Interacciones naturales: feedback de foco y pulsación */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, a[role="button"]) {
+    transition:
+      transform 150ms ease-out,
+      background-color 150ms ease-out,
+      border-color 150ms ease-out,
+      color 150ms ease-out,
+      box-shadow 180ms ease-out;
+  }
+
+  :where(button):not(:disabled):active {
+    transform: scale(0.98);
+  }
+}
+
+/* Indicador de progreso de scroll superior */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #10b981 0%, #06b6d4 55%, #f59e0b 100%);
+}
+
+@keyframes sig-scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      opacity: 0.9;
+      animation: sig-scroll-progress auto linear;
+      animation-timeline: scroll(block root);
+    }
+  }
+}
+
+/* Entrada suave de vista */
+@keyframes sig-stage-enter {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes sig-panel-enter {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+    scale: 0.99;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes sig-reveal-up {
+  from {
+    opacity: 0.25;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .view-stage {
+    animation: sig-stage-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .panel-enter {
+    animation: sig-panel-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .stagger-card {
+    animation: sig-stage-enter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--stagger-index, 0) * 45ms);
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .scroll-reveal {
+      animation: sig-reveal-up auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 24%;
+    }
+  }
+}
+
+/* Superficie interactiva con brillo sutil al puntero */
+.spotlight-surface {
+  position: relative;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .spotlight-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 250ms ease-out;
+    background: radial-gradient(
+      420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(16, 185, 129, 0.09),
+      rgba(6, 182, 212, 0.04) 45%,
+      transparent 72%
+    );
+  }
+
+  .spotlight-surface:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Tarjetas dinámicas */
+.sig-card-dynamic {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease-out,
+    box-shadow 220ms ease-out;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sig-card-dynamic:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.16);
+  }
+}
+
+/* Pistas de desplazamiento horizontal para tablas */
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes reveal-fade-start {
+  to {
+    --fade-start: var(--fade-size);
+  }
+}
+
+@keyframes hide-fade-end {
+  from {
+    --fade-end: var(--fade-size);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .table-scroller {
+    --fade-size: 2rem;
+    scroll-padding-inline: 2.25rem;
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+      linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+    animation:
+      reveal-fade-start linear both,
+      hide-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range:
+      0 var(--fade-size),
+      calc(100% - var(--fade-size)) 100%;
+  }
+}
+
+/* Optimización de renderizado para filas largas */
+.virtual-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 44px;
+}
+
+/* View Transitions acotadas */
+.vt-scope {
+  view-transition-scope: all;
+}
+
+.vt-item {
+  view-transition-name: match-element;
+  view-transition-class: sig-item;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(.sig-item) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

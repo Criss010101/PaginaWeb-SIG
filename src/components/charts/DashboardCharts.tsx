@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import {
   Area,
   AreaChart,
@@ -14,15 +15,19 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { ArrowUpRight, Flame, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 import { formatNumberBo, RISK_LEVEL_STYLES } from "@/lib/utils/risk";
+import { runScopedTransition } from "@/lib/utils/view-transition";
 import type { NationalStatistics } from "@/types/indicators";
+import type { RiskLevel } from "@/types/municipality";
 
 interface DashboardChartsProps {
   stats: NationalStatistics;
 }
 
 type DeptMetricMode = "focos" | "poblacion" | "vulnerabilidad" | "indice";
+type TemporalSeriesMode = "ambos" | "npp375" | "todos";
 
 const MONTH_LABELS: Record<string, string> = {
   "2020-01": "Ene",
@@ -46,27 +51,85 @@ function formatTooltipNum(value: unknown, suffix = ""): string {
 
 export function DashboardCharts({ stats }: DashboardChartsProps) {
   const [deptMode, setDeptMode] = useState<DeptMetricMode>("focos");
+  const [selectedRisk, setSelectedRisk] = useState<RiskLevel | null>(null);
+  const [temporalMode, setTemporalMode] = useState<TemporalSeriesMode>("ambos");
+  const [selectedSatellite, setSelectedSatellite] = useState<string | null>(null);
 
-  const temporalData = stats.temporalByMonth.map((row) => ({
-    ...row,
-    label: MONTH_LABELS[row.mes] ?? row.mes,
-  }));
+  const deptCardRef = useRef<HTMLElement | null>(null);
+  const temporalCardRef = useRef<HTMLElement | null>(null);
 
-  const topSatellites = stats.satellitesTodos.slice(0, 8);
+  const temporalData = useMemo(
+    () =>
+      stats.temporalByMonth.map((row) => ({
+        ...row,
+        label: MONTH_LABELS[row.mes] ?? row.mes,
+      })),
+    [stats.temporalByMonth]
+  );
+
+  const peakMonth = useMemo(() => {
+    if (temporalData.length === 0) return null;
+    return temporalData.reduce((best, cur) => (cur.npp375 > best.npp375 ? cur : best));
+  }, [temporalData]);
+
+  const deptLeader = useMemo(() => {
+    if (stats.byDepartment.length === 0) return null;
+    if (deptMode === "focos") {
+      const top = stats.byDepartment.reduce((a, b) =>
+        b.focosJoinCount > a.focosJoinCount ? b : a
+      );
+      return `${top.departamento} lidera con ${formatNumberBo(top.focosJoinCount)} focos`;
+    }
+    if (deptMode === "poblacion") {
+      const top = stats.byDepartment.reduce((a, b) => (b.pob2024 > a.pob2024 ? b : a));
+      return `${top.departamento} concentra ${formatNumberBo(top.pob2024)} hab.`;
+    }
+    if (deptMode === "vulnerabilidad") {
+      const top = stats.byDepartment.reduce((a, b) =>
+        b.pctVulnPonderado > a.pctVulnPonderado ? b : a
+      );
+      return `${top.departamento} registra ${formatNumberBo(top.pctVulnPonderado, 2)}% de vuln. ponderada`;
+    }
+    const top = stats.byDepartment.reduce((a, b) => (b.indRiesgoMax > a.indRiesgoMax ? b : a));
+    return `${top.departamento} alcanza máx. de ${formatNumberBo(top.indRiesgoMax, 2)} pts`;
+  }, [stats.byDepartment, deptMode]);
+
+  const topSatellites = useMemo(() => stats.satellitesTodos.slice(0, 8), [stats.satellitesTodos]);
+  const activeSatInfo = useMemo(() => {
+    if (!selectedSatellite) return null;
+    const item = topSatellites.find((s) => s.satelite === selectedSatellite);
+    if (!item) return null;
+    const pct = (item.cantidad / stats.totals.focosTodosTotal) * 100;
+    return { ...item, pct };
+  }, [selectedSatellite, topSatellites, stats.totals.focosTodosTotal]);
+
+  const selectedRiskItem = useMemo(
+    () => stats.riskDistribution.find((r) => r.nivel === selectedRisk) ?? null,
+    [stats.riskDistribution, selectedRisk]
+  );
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       {/* 1. Municipios por nivel de riesgo */}
-      <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/60">
-        <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+      <article className="sig-card-dynamic rounded-xl border border-slate-200 bg-white/95 p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/70">
+        <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               Municipios por nivel de riesgo
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Clasificación original almacenada en Municipios_Riesgo (343 municipios)
+              Haz clic en un nivel para resaltar y explorar sus municipios.
             </p>
           </div>
+          {selectedRiskItem && (
+            <Link
+              href={`/municipios?riesgo=${encodeURIComponent(selectedRiskItem.nivel)}`}
+              className="panel-enter inline-flex shrink-0 items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-900 hover:bg-emerald-100 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-200"
+            >
+              <span>Ver {selectedRiskItem.cantidad} en directorio</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          )}
         </div>
 
         <div className="h-[260px] w-full">
@@ -91,9 +154,24 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
                   fontSize: "12px",
                 }}
               />
-              <Bar dataKey="cantidad" name="Municipios" radius={[6, 6, 0, 0]}>
+              <Bar
+                dataKey="cantidad"
+                name="Municipios"
+                radius={[6, 6, 0, 0]}
+                className="cursor-pointer"
+                onClick={(barData) => {
+                  const nivel = (barData as { nivel?: RiskLevel } | undefined)?.nivel;
+                  if (nivel) {
+                    setSelectedRisk((prev) => (prev === nivel ? null : nivel));
+                  }
+                }}
+              >
                 {stats.riskDistribution.map((entry) => (
-                  <Cell key={entry.nivel} fill={RISK_LEVEL_STYLES[entry.nivel].barHex} />
+                  <Cell
+                    key={entry.nivel}
+                    fill={RISK_LEVEL_STYLES[entry.nivel].barHex}
+                    fillOpacity={!selectedRisk || selectedRisk === entry.nivel ? 1 : 0.3}
+                  />
                 ))}
               </Bar>
             </BarChart>
@@ -103,10 +181,19 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {stats.riskDistribution.map((item) => {
             const pct = ((item.cantidad / stats.totals.municipiosAnalizados) * 100).toFixed(1);
+            const active = selectedRisk === item.nivel;
             return (
-              <div
+              <button
                 key={item.nivel}
-                className="rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-2 text-xs dark:border-slate-800 dark:bg-slate-950/60"
+                type="button"
+                aria-pressed={active}
+                onClick={() => setSelectedRisk((prev) => (prev === item.nivel ? null : item.nivel))}
+                className={cn(
+                  "rounded-lg border px-2.5 py-2 text-left text-xs transition-all",
+                  active
+                    ? "border-emerald-600 bg-emerald-50/70 ring-1 ring-emerald-500/30 dark:border-emerald-500 dark:bg-emerald-950/40"
+                    : "border-slate-200 bg-slate-50/70 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950/60 dark:hover:bg-slate-900"
+                )}
               >
                 <div className="flex items-center gap-1.5">
                   <span
@@ -118,33 +205,79 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
                     {item.nivel}
                   </span>
                 </div>
-                <p className="mt-1 font-semibold text-slate-900 dark:text-slate-100">
+                <p className="mt-1 font-semibold tabular-nums text-slate-900 dark:text-slate-100">
                   {formatNumberBo(item.cantidad)} ({pct}%)
                 </p>
-              </div>
+              </button>
             );
           })}
         </div>
       </article>
 
       {/* 2. Evolución temporal mensual (Enero - Octubre 2020) */}
-      <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/60">
-        <div className="mb-4">
-          <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-            Evolución temporal de focos de calor (2020)
-          </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Comparación mensual entre NPP-375 (174.835) y Todos los satélites (549.042). *Octubre
-            cubre hasta el 05/10/2020.
-          </p>
+      <article
+        ref={temporalCardRef}
+        className="sig-card-dynamic rounded-xl border border-slate-200 bg-white/95 p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/70"
+      >
+        <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+              Evolución temporal de focos de calor (2020)
+            </h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Serie mensual hasta el 05/10/2020*.
+            </p>
+          </div>
+
+          <div
+            role="group"
+            aria-label="Filtrar serie temporal"
+            className="inline-flex shrink-0 gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1 dark:border-slate-800 dark:bg-slate-950/70"
+          >
+            {(
+              [
+                { id: "ambos", label: "Ambas" },
+                { id: "npp375", label: "NPP-375" },
+                { id: "todos", label: "Todos" },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                aria-pressed={temporalMode === opt.id}
+                onClick={() =>
+                  runScopedTransition(temporalCardRef.current, () => setTemporalMode(opt.id))
+                }
+                className={cn(
+                  "rounded-md px-2 py-1 text-[11px] font-medium transition-colors",
+                  temporalMode === opt.id
+                    ? "bg-emerald-700 text-white dark:bg-emerald-600"
+                    : "text-slate-600 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-800"
+                )}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="h-[310px] w-full">
+        {peakMonth && (
+          <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50/80 px-2.5 py-1 text-[11px] text-orange-900 dark:border-orange-900/50 dark:bg-orange-950/40 dark:text-orange-200">
+            <Flame className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <span>
+              Pico anual en <strong>{peakMonth.label}</strong>:{" "}
+              <strong className="font-mono">{formatNumberBo(peakMonth.npp375)}</strong> NPP-375 (
+              {formatNumberBo(peakMonth.todos)} totales)
+            </span>
+          </div>
+        )}
+
+        <div className="h-[280px] w-full">
           <ResponsiveContainer
             width="100%"
             height="100%"
             minWidth={0}
-            initialDimension={{ width: 480, height: 310 }}
+            initialDimension={{ width: 480, height: 280 }}
           >
             <AreaChart data={temporalData} margin={{ top: 10, right: 16, left: 4, bottom: 8 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" strokeOpacity={0.25} />
@@ -173,30 +306,37 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
                 }
                 wrapperStyle={{ fontSize: "12px" }}
               />
-              <Area
-                type="monotone"
-                dataKey="todos"
-                stroke="#7c3aed"
-                fill="#7c3aed"
-                fillOpacity={0.14}
-                strokeWidth={2}
-              />
-              <Area
-                type="monotone"
-                dataKey="npp375"
-                stroke="#ea580c"
-                fill="#ea580c"
-                fillOpacity={0.22}
-                strokeWidth={2.2}
-              />
+              {(temporalMode === "ambos" || temporalMode === "todos") && (
+                <Area
+                  type="monotone"
+                  dataKey="todos"
+                  stroke="#7c3aed"
+                  fill="#7c3aed"
+                  fillOpacity={0.14}
+                  strokeWidth={2}
+                />
+              )}
+              {(temporalMode === "ambos" || temporalMode === "npp375") && (
+                <Area
+                  type="monotone"
+                  dataKey="npp375"
+                  stroke="#ea580c"
+                  fill="#ea580c"
+                  fillOpacity={0.22}
+                  strokeWidth={2.2}
+                />
+              )}
             </AreaChart>
           </ResponsiveContainer>
         </div>
       </article>
 
       {/* 3. Distribución departamental comparativa */}
-      <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-2 dark:border-slate-800 dark:bg-slate-900/60">
-        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <article
+        ref={deptCardRef}
+        className="sig-card-dynamic rounded-xl border border-slate-200 bg-white/95 p-5 shadow-xs lg:col-span-2 dark:border-slate-800 dark:bg-slate-900/70"
+      >
+        <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               Comparativa departamental
@@ -223,11 +363,12 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setDeptMode(tab.id)}
+                aria-pressed={deptMode === tab.id}
+                onClick={() => runScopedTransition(deptCardRef.current, () => setDeptMode(tab.id))}
                 className={cn(
                   "rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors",
                   deptMode === tab.id
-                    ? "border-emerald-700 bg-emerald-700 text-white dark:border-emerald-600 dark:bg-emerald-600"
+                    ? "border-emerald-700 bg-emerald-700 text-white shadow-xs dark:border-emerald-600 dark:bg-emerald-600"
                     : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800"
                 )}
               >
@@ -236,6 +377,16 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
             ))}
           </div>
         </div>
+
+        {deptLeader && (
+          <div
+            key={deptMode}
+            className="panel-enter mb-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/70 px-3 py-1 text-xs text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-200"
+          >
+            <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{deptLeader}</span>
+          </div>
+        )}
 
         <div className="h-[320px] w-full">
           <ResponsiveContainer
@@ -350,15 +501,49 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
       </article>
 
       {/* 4. Sensores satelitales en Focos_2020_Todos */}
-      <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-2 dark:border-slate-800 dark:bg-slate-900/60">
-        <div className="mb-4">
-          <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-            Principales satélites en Focos_2020_Todos (549.042 registros)
-          </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Distribución de los sensores incluidos en el conjunto completo; NPP-375 (174.835)
-            corresponde a la capa principal usada en el cálculo espacial municipal.
-          </p>
+      <article className="sig-card-dynamic rounded-xl border border-slate-200 bg-white/95 p-5 shadow-xs lg:col-span-2 dark:border-slate-800 dark:bg-slate-900/70">
+        <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+              Principales satélites en Focos_2020_Todos (549.042 registros)
+            </h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Selecciona un sensor para ver su participación exacta sobre el total de detecciones.
+            </p>
+          </div>
+          {activeSatInfo && (
+            <div className="panel-enter rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs text-indigo-950 dark:border-indigo-900/60 dark:bg-indigo-950/50 dark:text-indigo-200">
+              <strong className="font-mono">{activeSatInfo.satelite}</strong>:{" "}
+              <span className="font-mono font-semibold">
+                {formatNumberBo(activeSatInfo.cantidad)}
+              </span>{" "}
+              registros ({formatNumberBo(activeSatInfo.pct, 1)}%)
+            </div>
+          )}
+        </div>
+
+        <div className="mb-3 flex flex-wrap gap-1.5">
+          {topSatellites.map((sat) => {
+            const active = selectedSatellite === sat.satelite;
+            return (
+              <button
+                key={sat.satelite}
+                type="button"
+                aria-pressed={active}
+                onClick={() =>
+                  setSelectedSatellite((prev) => (prev === sat.satelite ? null : sat.satelite))
+                }
+                className={cn(
+                  "rounded-full border px-2.5 py-1 font-mono text-[11px] transition-colors",
+                  active
+                    ? "border-indigo-600 bg-indigo-600 text-white"
+                    : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800"
+                )}
+              >
+                {sat.satelite}
+              </button>
+            );
+          })}
         </div>
 
         <div className="h-[260px] w-full">
@@ -395,11 +580,25 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
                   fontSize: "12px",
                 }}
               />
-              <Bar dataKey="cantidad" name="Focos detectados" radius={[0, 6, 6, 0]}>
+              <Bar
+                dataKey="cantidad"
+                name="Focos detectados"
+                radius={[0, 6, 6, 0]}
+                className="cursor-pointer"
+                onClick={(barData) => {
+                  const sat = (barData as { satelite?: string } | undefined)?.satelite;
+                  if (sat) {
+                    setSelectedSatellite((prev) => (prev === sat ? null : sat));
+                  }
+                }}
+              >
                 {topSatellites.map((entry) => (
                   <Cell
                     key={entry.satelite}
                     fill={entry.satelite === "NPP-375" ? "#ea580c" : "#6366f1"}
+                    fillOpacity={
+                      !selectedSatellite || selectedSatellite === entry.satelite ? 1 : 0.35
+                    }
                   />
                 ))}
               </Bar>
