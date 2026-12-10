@@ -1,5 +1,7 @@
 "use client";
 
+import { TOOLTIP_STYLES } from "@/components/charts/tooltip-styles";
+
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -148,13 +150,7 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
               <YAxis tick={{ fontSize: 12 }} stroke="#64748b" />
               <Tooltip
                 formatter={(value) => [formatTooltipNum(value, "municipios"), "Cantidad"]}
-                labelStyle={{ color: "#0f172a", fontWeight: 600 }}
-                contentStyle={{
-                  backgroundColor: "#ffffff",
-                  borderRadius: "8px",
-                  borderColor: "#cbd5e1",
-                  fontSize: "12px",
-                }}
+                {...TOOLTIP_STYLES}
               />
               <Bar
                 isAnimationActive={false}
@@ -295,11 +291,7 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
                   formatTooltipNum(value, "focos"),
                   name === "npp375" ? "Focos NPP-375" : "Todos los satélites",
                 ]}
-                contentStyle={{
-                  borderRadius: "8px",
-                  borderColor: "#cbd5e1",
-                  fontSize: "12px",
-                }}
+                {...TOOLTIP_STYLES}
               />
               <Legend
                 formatter={(value) =>
@@ -433,11 +425,7 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
                   ),
                   String(name),
                 ]}
-                contentStyle={{
-                  borderRadius: "8px",
-                  borderColor: "#cbd5e1",
-                  fontSize: "12px",
-                }}
+                {...TOOLTIP_STYLES}
               />
               <Legend wrapperStyle={{ fontSize: "12px" }} />
 
@@ -586,11 +574,7 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
               />
               <Tooltip
                 formatter={(value) => [formatTooltipNum(value, "registros"), "Cantidad"]}
-                contentStyle={{
-                  borderRadius: "8px",
-                  borderColor: "#cbd5e1",
-                  fontSize: "12px",
-                }}
+                {...TOOLTIP_STYLES}
               />
               <Bar
                 isAnimationActive={false}

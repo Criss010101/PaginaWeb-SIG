@@ -1,5 +1,7 @@
 "use client";
 
+import { TOOLTIP_STYLES } from "@/components/charts/tooltip-styles";
+
 import { useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import {
@@ -132,14 +134,14 @@ export function MunicipalityDetailView({
           style={{ "--stagger-index": 0 } as CSSProperties}
           className="stagger-card sig-card-dynamic rounded-xl border border-slate-200 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/70"
         >
-          <div className="flex items-center justify-between text-xs text-slate-500">
+          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-300">
             <span>Focos NPP-375 (2020)</span>
             <Flame className="h-4 w-4 text-orange-600" aria-hidden="true" />
           </div>
           <p className="mt-2 font-mono text-2xl font-semibold text-slate-900 dark:text-slate-100">
             <AnimatedCounter value={m.Join_Count} />
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
             Densidad: {formatNumberBo(m.DENS_FOCOS, 4)} focos/km²
           </p>
         </article>
@@ -148,14 +150,14 @@ export function MunicipalityDetailView({
           style={{ "--stagger-index": 1 } as CSSProperties}
           className="stagger-card sig-card-dynamic rounded-xl border border-slate-200 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/70"
         >
-          <div className="flex items-center justify-between text-xs text-slate-500">
+          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-300">
             <span>Población (Censo 2024)</span>
             <Users className="h-4 w-4 text-teal-700" aria-hidden="true" />
           </div>
           <p className="mt-2 font-mono text-2xl font-semibold text-slate-900 dark:text-slate-100">
             <AnimatedCounter value={Math.round(m.POB_2024)} />
           </p>
-          <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+          <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-300">
             <span>2012: {formatNumberBo(Math.round(m.POB_2012))}</span>
             <span
               className={cn(
@@ -176,7 +178,7 @@ export function MunicipalityDetailView({
           style={{ "--stagger-index": 2 } as CSSProperties}
           className="stagger-card sig-card-dynamic rounded-xl border border-slate-200 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/70"
         >
-          <div className="flex items-center justify-between text-xs text-slate-500">
+          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-300">
             <span>Vulnerabilidad habitacional</span>
             <Home className="h-4 w-4 text-amber-700" aria-hidden="true" />
           </div>
@@ -192,7 +194,7 @@ export function MunicipalityDetailView({
               style={{ transform: `scaleX(${vulnProgress})` }}
             />
           </div>
-          <p className="mt-1.5 text-xs text-slate-500">
+          <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-300">
             {formatNumberBo(Math.round(m.VIV_BAJA))} vulnerables de{" "}
             {formatNumberBo(Math.round(m.VIV_OCUP))} ocupadas (total:{" "}
             {formatNumberBo(Math.round(m.VIV_TOTAL))})
@@ -203,7 +205,7 @@ export function MunicipalityDetailView({
           style={{ "--stagger-index": 3 } as CSSProperties}
           className="stagger-card sig-card-dynamic rounded-xl border border-slate-200 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/70"
         >
-          <div className="flex items-center justify-between text-xs text-slate-500">
+          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-300">
             <span>Índice de riesgo (0–100)</span>
             <Calculator className="h-4 w-4 text-red-700" aria-hidden="true" />
           </div>
@@ -219,7 +221,7 @@ export function MunicipalityDetailView({
               style={{ transform: `scaleX(${riskProgress})`, backgroundColor: riskBarColor }}
             />
           </div>
-          <p className="mt-1.5 text-xs text-slate-500">
+          <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-300">
             Pobreza NBI: {formatNumberBo(m.PCT_POBRE, 2)} % ·{" "}
             <span className="font-mono">
               {riskDeltaNational >= 0 ? "+" : ""}
@@ -298,16 +300,17 @@ export function MunicipalityDetailView({
               {chartMode === "comparativa" ? (
                 <BarChart data={comparisonData} margin={{ top: 8, right: 12, left: 0, bottom: 8 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" strokeOpacity={0.25} />
-                  <XAxis dataKey="indicador" tick={{ fontSize: 11 }} stroke="#64748b" />
-                  <YAxis tick={{ fontSize: 11 }} stroke="#64748b" />
+                  <XAxis dataKey="indicador" tick={{ fontSize: 11, fill: "var(--foreground)" }} stroke="#64748b" />
+                  <YAxis tick={{ fontSize: 11, fill: "var(--foreground)" }} stroke="#64748b" />
                   <Tooltip
-                    contentStyle={{
-                      borderRadius: "8px",
-                      borderColor: "#cbd5e1",
-                      fontSize: "12px",
-                    }}
+                    {...TOOLTIP_STYLES}
                   />
-                  <Legend wrapperStyle={{ fontSize: "12px" }} />
+                  <Legend
+                    wrapperStyle={{ fontSize: "12px" }}
+                    formatter={(value) => (
+                      <span className="text-slate-700 dark:text-slate-300">{value}</span>
+                    )}
+                  />
                   <Bar dataKey="Municipio" fill="#ea580c" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="Departamento" fill="#0f766e" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="Nacional" fill="#64748b" radius={[4, 4, 0, 0]} />
@@ -315,20 +318,16 @@ export function MunicipalityDetailView({
               ) : (
                 <BarChart data={demographyData} margin={{ top: 8, right: 12, left: 0, bottom: 8 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" strokeOpacity={0.25} />
-                  <XAxis dataKey="categoria" tick={{ fontSize: 11 }} stroke="#64748b" />
+                  <XAxis dataKey="categoria" tick={{ fontSize: 11, fill: "var(--foreground)" }} stroke="#64748b" />
                   <YAxis
-                    tick={{ fontSize: 11 }}
+                    tick={{ fontSize: 11, fill: "var(--foreground)" }}
                     stroke="#64748b"
                     tickFormatter={(v: number) =>
                       v >= 1000 ? `${Math.round(v / 1000)}k` : String(v)
                     }
                   />
                   <Tooltip
-                    contentStyle={{
-                      borderRadius: "8px",
-                      borderColor: "#cbd5e1",
-                      fontSize: "12px",
-                    }}
+                    {...TOOLTIP_STYLES}
                   />
                   <Bar dataKey="Valor" name={m.MUNICIPIO} fill="#0f766e" radius={[4, 4, 0, 0]} />
                 </BarChart>
