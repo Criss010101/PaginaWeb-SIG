@@ -148,7 +148,9 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
               <YAxis tick={{ fontSize: 12 }} stroke="#64748b" />
               <Tooltip
                 formatter={(value) => [formatTooltipNum(value, "municipios"), "Cantidad"]}
+                labelStyle={{ color: "#0f172a", fontWeight: 600 }}
                 contentStyle={{
+                  backgroundColor: "#ffffff",
                   borderRadius: "8px",
                   borderColor: "#cbd5e1",
                   fontSize: "12px",
