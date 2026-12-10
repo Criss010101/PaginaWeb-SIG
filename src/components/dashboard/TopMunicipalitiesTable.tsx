@@ -56,7 +56,7 @@ export function TopMunicipalitiesTable({ municipalities }: TopMunicipalitiesTabl
   return (
     <section
       aria-labelledby="top-municipios-heading"
-      className="scroll-reveal rounded-xl border border-slate-200 bg-white/95 p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/70"
+      className="rounded-xl border border-slate-200 bg-white/95 p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/70"
     >
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>

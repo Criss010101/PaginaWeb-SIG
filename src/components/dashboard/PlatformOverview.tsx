@@ -1,4 +1,4 @@
-import { Suspense, type CSSProperties } from "react";
+import { type CSSProperties } from "react";
 import Link from "next/link";
 import {
   Activity,
@@ -9,7 +9,7 @@ import {
   Map,
   Users,
 } from "lucide-react";
-import { DashboardCharts } from "@/components/charts/DashboardCharts";
+import { DeferredDashboardCharts } from "@/components/charts/DeferredDashboardCharts";
 import { PriorityMunicipalitiesSection } from "@/components/dashboard/PriorityMunicipalitiesSection";
 import { TopMunicipalitiesTable } from "@/components/dashboard/TopMunicipalitiesTable";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
@@ -112,7 +112,7 @@ export function PlatformOverview({
   return (
     <div className="view-stage mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8">
       {/* Hero */}
-      <SpotlightCard className="rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-xs backdrop-blur-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900/70">
+      <SpotlightCard className="rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900/70">
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-3xl space-y-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -197,7 +197,7 @@ export function PlatformOverview({
       </section>
 
       {/* Gráficos Recharts */}
-      <section aria-labelledby="graficos-estadisticos-heading" className="scroll-reveal space-y-4">
+      <section aria-labelledby="graficos-estadisticos-heading" className="space-y-4">
         <div>
           <h2
             id="graficos-estadisticos-heading"
@@ -211,13 +211,7 @@ export function PlatformOverview({
           </p>
         </div>
 
-        <Suspense
-          fallback={
-            <div className="h-[340px] w-full animate-pulse rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900" />
-          }
-        >
-          <DashboardCharts stats={stats} />
-        </Suspense>
+        <DeferredDashboardCharts stats={stats} />
       </section>
 
       {/* Municipios Prioritarios (capa independiente de 9 municipios) */}

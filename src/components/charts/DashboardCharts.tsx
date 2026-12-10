@@ -155,6 +155,7 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
                 }}
               />
               <Bar
+                isAnimationActive={false}
                 dataKey="cantidad"
                 name="Municipios"
                 radius={[6, 6, 0, 0]}
@@ -308,6 +309,7 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
               />
               {(temporalMode === "ambos" || temporalMode === "todos") && (
                 <Area
+                  isAnimationActive={false}
                   type="monotone"
                   dataKey="todos"
                   stroke="#7c3aed"
@@ -318,6 +320,7 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
               )}
               {(temporalMode === "ambos" || temporalMode === "npp375") && (
                 <Area
+                  isAnimationActive={false}
                   type="monotone"
                   dataKey="npp375"
                   stroke="#ea580c"
@@ -438,6 +441,7 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
 
               {deptMode === "focos" && (
                 <Bar
+                  isAnimationActive={false}
                   dataKey="focosJoinCount"
                   name="Focos NPP-375 (Join_Count)"
                   fill="#ea580c"
@@ -448,12 +452,14 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
               {deptMode === "poblacion" && (
                 <>
                   <Bar
+                    isAnimationActive={false}
                     dataKey="pob2012"
                     name="Población 2012"
                     fill="#94a3b8"
                     radius={[4, 4, 0, 0]}
                   />
                   <Bar
+                    isAnimationActive={false}
                     dataKey="pob2024"
                     name="Población 2024"
                     fill="#0f766e"
@@ -465,12 +471,14 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
               {deptMode === "vulnerabilidad" && (
                 <>
                   <Bar
+                    isAnimationActive={false}
                     dataKey="pctVulnPonderado"
                     name="Vulnerabilidad habitacional ponderada (%)"
                     fill="#d97706"
                     radius={[4, 4, 0, 0]}
                   />
                   <Bar
+                    isAnimationActive={false}
                     dataKey="pctPobrePromedio"
                     name="Pobreza promedio municipal (%)"
                     fill="#0284c7"
@@ -482,12 +490,14 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
               {deptMode === "indice" && (
                 <>
                   <Bar
+                    isAnimationActive={false}
                     dataKey="indRiesgoPromedio"
                     name="Índice promedio"
                     fill="#0d9488"
                     radius={[4, 4, 0, 0]}
                   />
                   <Bar
+                    isAnimationActive={false}
                     dataKey="indRiesgoMax"
                     name="Índice máximo municipal"
                     fill="#b91c1c"
@@ -581,6 +591,7 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
                 }}
               />
               <Bar
+                isAnimationActive={false}
                 dataKey="cantidad"
                 name="Focos detectados"
                 radius={[0, 6, 6, 0]}

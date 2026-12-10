@@ -51,7 +51,7 @@ export function PriorityMunicipalitiesSection({
   return (
     <section
       aria-labelledby="municipios-prioritarios-heading"
-      className="scroll-reveal rounded-xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/60"
+      className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/60"
     >
       <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-start gap-2.5">

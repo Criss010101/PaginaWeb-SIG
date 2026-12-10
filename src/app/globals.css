@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
@@ -12,11 +14,10 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #020617;
-    --foreground: #f1f5f9;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #020617;
+  --foreground: #f1f5f9;
 }
 
 body {
@@ -29,106 +30,14 @@ body {
     sans-serif;
 }
 
-/* ── Fondo ambiental: mapa de puntos, halos y brasas ─────────────────── */
-
-@keyframes dot-shimmer {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-@keyframes priority-pulse {
-  0%,
-  100% {
-    opacity: 0.3;
-    transform: scale(0.75);
-  }
-  50% {
-    opacity: 0.9;
-    transform: scale(1.35);
-  }
-}
-
-@keyframes ambient-mesh {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.5;
-  }
-  33% {
-    transform: translate3d(3%, 2%, 0) scale(1.12);
-    opacity: 0.85;
-  }
-  66% {
-    transform: translate3d(-2%, -3%, 0) scale(1.06);
-    opacity: 0.65;
-  }
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.5;
-  }
-}
-
-@keyframes ember-rise {
-  0% {
-    transform: translate3d(0, 0, 0) scale(0.7);
-    opacity: 0;
-  }
-  12%,
-  70% {
-    opacity: var(--ember-opacity, 0.4);
-  }
-  100% {
-    transform: translate3d(var(--ember-drift, 0px), -94vh, 0) scale(1.05);
-    opacity: 0;
-  }
-}
-
-.ambient-map {
-  filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.12));
-}
-
-.ambient-dot-layer {
-  animation: dot-shimmer 11s ease-in-out infinite;
-  will-change: opacity;
-}
-
-.ambient-priority-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: priority-pulse 4.8s ease-in-out infinite;
-  filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.65));
-}
-
-.ambient-mesh {
-  animation: ambient-mesh 46s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-.ambient-ember {
-  animation: ember-rise var(--ember-duration, 22s) linear var(--ember-delay, 0s) infinite;
-  will-change: transform, opacity;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ambient-dot-layer,
-  .ambient-priority-ring,
-  .ambient-mesh {
-    animation: none !important;
-  }
-
-  .ambient-ember {
-    display: none;
-  }
+/* Mapa decorativo del fondo */
+.ambient-dot-map {
+  mask: url("/bolivia-dots.svg") center / contain no-repeat;
 }
 
 /* ── Dinamismo de vistas (Modern Web Guidance) ───────────────────────── */
 
 :root {
-  color-scheme: light dark;
   scroll-padding-top: 5.5rem;
 }
 
@@ -212,17 +121,6 @@ body {
   }
 }
 
-@keyframes sig-reveal-up {
-  from {
-    opacity: 0.25;
-    translate: 0 18px;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .view-stage {
     animation: sig-stage-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -237,13 +135,6 @@ body {
     animation-delay: calc(var(--stagger-index, 0) * 45ms);
   }
 
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .scroll-reveal {
-      animation: sig-reveal-up auto linear both;
-      animation-timeline: view(block);
-      animation-range: entry 0% entry 24%;
-    }
-  }
 }
 
 /* Superficie interactiva con brillo sutil al puntero */

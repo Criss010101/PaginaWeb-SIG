@@ -72,7 +72,7 @@ function MobileNavList({
     <nav
       id="mobile-nav-menu"
       aria-label="Navegación móvil"
-      className="panel-enter border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur md:hidden dark:border-slate-800 dark:bg-slate-950/95"
+      className="panel-enter border-t border-slate-200 bg-white/95 px-4 py-3 md:hidden dark:border-slate-800 dark:bg-slate-950/95"
     >
       <ul className="flex flex-col gap-1">
         {NAV_ITEMS.map(({ href, label, Icon }) => {
@@ -108,17 +108,7 @@ function MobileNavActive({ onNavigate }: { onNavigate: () => void }) {
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const toggleBtnRef = useRef<HTMLButtonElement | null>(null);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 12);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -133,20 +123,8 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-30 border-b backdrop-blur-md transition-all duration-200",
-        scrolled
-          ? "border-slate-200/90 bg-white/88 shadow-sm dark:border-slate-800/90 dark:bg-slate-950/88"
-          : "border-slate-200 bg-white/95 dark:border-slate-800 dark:bg-slate-950/95"
-      )}
-    >
-      <div
-        className={cn(
-          "mx-auto flex max-w-7xl items-center justify-between px-4 transition-[height] duration-200 sm:px-6 lg:px-8",
-          scrolled ? "h-14" : "h-16"
-        )}
-      >
+    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           className="group flex items-center gap-2.5 text-slate-900 transition-opacity hover:opacity-90 dark:text-slate-100"
