@@ -1,0 +1,422 @@
+{
+  "totals": {
+    "municipiosAnalizados": 343,
+    "municipiosPrioritarios": 9,
+    "focosNpp375Total": 174835,
+    "focosNpp375EnMunicipios": 174751,
+    "focosTodosTotal": 549042,
+    "poblacion2024": 11365333,
+    "poblacion2012": 10059856,
+    "viviendasTotal": 4480201,
+    "viviendasOcupadas": 3623711,
+    "viviendasVulnerables": 162109,
+    "pctVulnerabilidadPonderado": 4.47,
+    "pctVulnerabilidadPromedio": 8.42,
+    "pctPobrezaPromedio": 51.16,
+    "indRiesgoPromedio": 10.01,
+    "indRiesgoMaximo": 44.56,
+    "areaTotalKm2": 1083864.93,
+    "periodoFocos": "2020-01-01 a 2020-10-05"
+  },
+  "riskDistribution": [
+    {
+      "nivel": "Muy alto",
+      "cantidad": 6
+    },
+    {
+      "nivel": "Alto",
+      "cantidad": 45
+    },
+    {
+      "nivel": "Medio",
+      "cantidad": 110
+    },
+    {
+      "nivel": "Bajo",
+      "cantidad": 182
+    }
+  ],
+  "byDepartment": [
+    {
+      "departamento": "Santa Cruz",
+      "municipios": 56,
+      "prioritarios": 2,
+      "focosJoinCount": 89596,
+      "pob2024": 3122605,
+      "pob2012": 2657762,
+      "vivTotal": 1019359,
+      "vivOcup": 877257,
+      "vivBaja": 19868,
+      "pctVulnPonderado": 2.26,
+      "pctVulnPromedio": 4.85,
+      "pctPobrePromedio": 35.14,
+      "indRiesgoPromedio": 13.38,
+      "indRiesgoMax": 44.0,
+      "areaKm2": 363035.96,
+      "muyAlto": 4,
+      "alto": 11,
+      "medio": 20,
+      "bajo": 21
+    },
+    {
+      "departamento": "Beni",
+      "municipios": 20,
+      "prioritarios": 2,
+      "focosJoinCount": 57389,
+      "pob2024": 488260,
+      "pob2012": 422008,
+      "vivTotal": 145629,
+      "vivOcup": 126668,
+      "vivBaja": 14558,
+      "pctVulnPonderado": 11.49,
+      "pctVulnPromedio": 12.15,
+      "pctPobrePromedio": 50.76,
+      "indRiesgoPromedio": 19.56,
+      "indRiesgoMax": 44.56,
+      "areaKm2": 212027.73,
+      "muyAlto": 2,
+      "alto": 8,
+      "medio": 10,
+      "bajo": 0
+    },
+    {
+      "departamento": "La Paz",
+      "municipios": 87,
+      "prioritarios": 2,
+      "focosJoinCount": 8829,
+      "pob2024": 3030917,
+      "pob2012": 2719344,
+      "vivTotal": 1331742,
+      "vivOcup": 1069838,
+      "vivBaja": 40587,
+      "pctVulnPonderado": 3.79,
+      "pctVulnPromedio": 7.83,
+      "pctPobrePromedio": 58.2,
+      "indRiesgoPromedio": 8.79,
+      "indRiesgoMax": 25.23,
+      "areaKm2": 132020.6,
+      "muyAlto": 0,
+      "alto": 7,
+      "medio": 26,
+      "bajo": 54
+    },
+    {
+      "departamento": "Chuquisaca",
+      "municipios": 29,
+      "prioritarios": 0,
+      "focosJoinCount": 5572,
+      "pob2024": 606027,
+      "pob2012": 580923,
+      "vivTotal": 246433,
+      "vivOcup": 184969,
+      "vivBaja": 10723,
+      "pctVulnPonderado": 5.8,
+      "pctVulnPromedio": 8.79,
+      "pctPobrePromedio": 55.61,
+      "indRiesgoPromedio": 9.22,
+      "indRiesgoMax": 26.67,
+      "areaKm2": 50825.84,
+      "muyAlto": 0,
+      "alto": 5,
+      "medio": 6,
+      "bajo": 18
+    },
+    {
+      "departamento": "Cochabamba",
+      "municipios": 48,
+      "prioritarios": 3,
+      "focosJoinCount": 5107,
+      "pob2024": 2016357,
+      "pob2012": 1762761,
+      "vivTotal": 841516,
+      "vivOcup": 675064,
+      "vivBaja": 36434,
+      "pctVulnPonderado": 5.4,
+      "pctVulnPromedio": 8.41,
+      "pctPobrePromedio": 50.31,
+      "indRiesgoPromedio": 9.44,
+      "indRiesgoMax": 23.38,
+      "areaKm2": 54445.67,
+      "muyAlto": 0,
+      "alto": 7,
+      "medio": 16,
+      "bajo": 25
+    },
+    {
+      "departamento": "Pando",
+      "municipios": 15,
+      "prioritarios": 0,
+      "focosJoinCount": 4254,
+      "pob2024": 134194,
+      "pob2012": 110436,
+      "vivTotal": 42658,
+      "vivOcup": 34943,
+      "vivBaja": 2814,
+      "pctVulnPonderado": 8.05,
+      "pctVulnPromedio": 12.79,
+      "pctPobrePromedio": 58.1,
+      "indRiesgoPromedio": 12.64,
+      "indRiesgoMax": 26.74,
+      "areaKm2": 63026.44,
+      "muyAlto": 0,
+      "alto": 3,
+      "medio": 8,
+      "bajo": 4
+    },
+    {
+      "departamento": "Tarija",
+      "municipios": 11,
+      "prioritarios": 0,
+      "focosJoinCount": 2659,
+      "pob2024": 534210,
+      "pob2012": 483518,
+      "vivTotal": 199611,
+      "vivOcup": 160254,
+      "vivBaja": 1927,
+      "pctVulnPonderado": 1.2,
+      "pctVulnPromedio": 2.01,
+      "pctPobrePromedio": 32.12,
+      "indRiesgoPromedio": 5.43,
+      "indRiesgoMax": 15.75,
+      "areaKm2": 37153.81,
+      "muyAlto": 0,
+      "alto": 0,
+      "medio": 2,
+      "bajo": 9
+    },
+    {
+      "departamento": "Potosí",
+      "municipios": 42,
+      "prioritarios": 0,
+      "focosJoinCount": 731,
+      "pob2024": 861292,
+      "pob2012": 828517,
+      "vivTotal": 382548,
+      "vivOcup": 303745,
+      "vivBaja": 23100,
+      "pctVulnPonderado": 7.61,
+      "pctVulnPromedio": 9.71,
+      "pctPobrePromedio": 56.74,
+      "indRiesgoPromedio": 6.72,
+      "indRiesgoMax": 19.39,
+      "areaKm2": 119138.97,
+      "muyAlto": 0,
+      "alto": 2,
+      "medio": 9,
+      "bajo": 31
+    },
+    {
+      "departamento": "Oruro",
+      "municipios": 35,
+      "prioritarios": 0,
+      "focosJoinCount": 614,
+      "pob2024": 571471,
+      "pob2012": 494587,
+      "vivTotal": 270705,
+      "vivOcup": 190973,
+      "vivBaja": 12098,
+      "pctVulnPonderado": 6.33,
+      "pctVulnPromedio": 11.8,
+      "pctPobrePromedio": 53.27,
+      "indRiesgoPromedio": 7.92,
+      "indRiesgoMax": 25.33,
+      "areaKm2": 52189.91,
+      "muyAlto": 0,
+      "alto": 2,
+      "medio": 13,
+      "bajo": 20
+    }
+  ],
+  "temporalByMonth": [
+    {
+      "mes": "2020-01",
+      "npp375": 5027,
+      "todos": 20062
+    },
+    {
+      "mes": "2020-02",
+      "npp375": 2338,
+      "todos": 8488
+    },
+    {
+      "mes": "2020-03",
+      "npp375": 4900,
+      "todos": 15119
+    },
+    {
+      "mes": "2020-04",
+      "npp375": 3871,
+      "todos": 10576
+    },
+    {
+      "mes": "2020-05",
+      "npp375": 4998,
+      "todos": 12875
+    },
+    {
+      "mes": "2020-06",
+      "npp375": 5744,
+      "todos": 16425
+    },
+    {
+      "mes": "2020-07",
+      "npp375": 17990,
+      "todos": 58796
+    },
+    {
+      "mes": "2020-08",
+      "npp375": 39721,
+      "todos": 128674
+    },
+    {
+      "mes": "2020-09",
+      "npp375": 67565,
+      "todos": 218200
+    },
+    {
+      "mes": "2020-10",
+      "npp375": 22681,
+      "todos": 59827
+    }
+  ],
+  "satellitesTodos": [
+    {
+      "satelite": "NPP-375",
+      "cantidad": 174835
+    },
+    {
+      "satelite": "GOES-16",
+      "cantidad": 143011
+    },
+    {
+      "satelite": "NOAA-20",
+      "cantidad": 137818
+    },
+    {
+      "satelite": "AQUA_M-T",
+      "cantidad": 24155
+    },
+    {
+      "satelite": "NOAA-19",
+      "cantidad": 18798
+    },
+    {
+      "satelite": "METOP-B",
+      "cantidad": 12561
+    },
+    {
+      "satelite": "TERRA_M-T",
+      "cantidad": 9821
+    },
+    {
+      "satelite": "NOAA-18D",
+      "cantidad": 9224
+    },
+    {
+      "satelite": "TERRA_M-M",
+      "cantidad": 7800
+    },
+    {
+      "satelite": "METOP-C",
+      "cantidad": 4244
+    },
+    {
+      "satelite": "AQUA_M-M",
+      "cantidad": 3908
+    },
+    {
+      "satelite": "NOAA-19D",
+      "cantidad": 1454
+    },
+    {
+      "satelite": "NOAA-18",
+      "cantidad": 945
+    },
+    {
+      "satelite": "MSG-03",
+      "cantidad": 468
+    }
+  ],
+  "rasterMetadata": {
+    "imageUrl": "/data/raster/heatmap-bolivia.png",
+    "coordinates": [
+      [
+        -70.457408,
+        -9.576817
+      ],
+      [
+        -57.359683,
+        -9.576817
+      ],
+      [
+        -57.359683,
+        -23.009974
+      ],
+      [
+        -70.457408,
+        -23.009974
+      ]
+    ],
+    "bounds": [
+      -70.457408,
+      -23.009974,
+      -57.359683,
+      -9.576817
+    ],
+    "sourceWidth": 1280,
+    "sourceHeight": 1516,
+    "outputWidth": 1458,
+    "outputHeight": 1562,
+    "pixelSizeMeters": 1000,
+    "minValue": 0.0,
+    "maxValue": 4.480441,
+    "meanValue": 0.157532,
+    "sourceCrs": "South_America_Albers_Equal_Area_Conic (D_South_American_1969)",
+    "targetCrs": "EPSG:3857 -> coordenadas WGS84 (EPSG:4326)",
+    "stdDev": 0.300712,
+    "width": 1458,
+    "height": 1562
+  },
+  "pmtiles": {
+    "npp375": {
+      "fileSizeMb": 3.94,
+      "tileCount": 347,
+      "pointZoom": 9
+    },
+    "todos": {
+      "fileSizeMb": 11.26,
+      "tileCount": 1176,
+      "pointZoom": 10
+    }
+  },
+  "methodology": {
+    "densFocos": "JOIN_COUNT / AREA_KM2",
+    "normFuego": "min(1.0, DENS_FOCOS / 0.934944)",
+    "normPob": "POB_2024 / 1610982.0",
+    "normVuln": "min(1.0, PCT_VULN / 42.715921)",
+    "indRiesgo": "100 * (0.40 * NORM_FUEGO + 0.35 * NORM_POB + 0.25 * NORM_VULN)",
+    "weights": {
+      "fuego": 0.4,
+      "poblacion": 0.35,
+      "vulnerabilidad": 0.25
+    },
+    "thresholds": [
+      {
+        "nivel": "Bajo",
+        "criterio": "IND_RIESGO <= 8.580565"
+      },
+      {
+        "nivel": "Medio",
+        "criterio": "8.580565 < IND_RIESGO <= 16.193408"
+      },
+      {
+        "nivel": "Alto",
+        "criterio": "16.193408 < IND_RIESGO <= 27.963912"
+      },
+      {
+        "nivel": "Muy alto",
+        "criterio": "IND_RIESGO > 27.963912"
+      }
+    ]
+  }
+}

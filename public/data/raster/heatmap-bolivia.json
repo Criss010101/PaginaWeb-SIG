@@ -1,0 +1,37 @@
+{
+  "imageUrl": "/data/raster/heatmap-bolivia.png",
+  "coordinates": [
+    [
+      -70.457408,
+      -9.576817
+    ],
+    [
+      -57.359683,
+      -9.576817
+    ],
+    [
+      -57.359683,
+      -23.009974
+    ],
+    [
+      -70.457408,
+      -23.009974
+    ]
+  ],
+  "bounds": [
+    -70.457408,
+    -23.009974,
+    -57.359683,
+    -9.576817
+  ],
+  "sourceWidth": 1280,
+  "sourceHeight": 1516,
+  "outputWidth": 1458,
+  "outputHeight": 1562,
+  "pixelSizeMeters": 1000,
+  "minValue": 0.0,
+  "maxValue": 4.480441,
+  "meanValue": 0.157532,
+  "sourceCrs": "South_America_Albers_Equal_Area_Conic (D_South_American_1969)",
+  "targetCrs": "EPSG:3857 -> coordenadas WGS84 (EPSG:4326)"
+}

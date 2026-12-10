@@ -1,0 +1,10 @@
+.next
+out
+build
+node_modules
+public/data
+public/workers
+data/original
+.venv-gis
+next-env.d.ts
+docs/ESPECIFICACION_PROYECTO.md
