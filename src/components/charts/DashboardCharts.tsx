@@ -146,8 +146,8 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
               margin={{ top: 10, right: 16, left: 0, bottom: 8 }}
             >
               <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" strokeOpacity={0.25} />
-              <XAxis dataKey="nivel" tick={{ fontSize: 12 }} stroke="#64748b" />
-              <YAxis tick={{ fontSize: 12 }} stroke="#64748b" />
+              <XAxis dataKey="nivel" tick={{ fontSize: 12, fill: "var(--foreground)" }} stroke="#64748b" />
+              <YAxis tick={{ fontSize: 12, fill: "var(--foreground)" }} stroke="#64748b" />
               <Tooltip
                 formatter={(value) => [formatTooltipNum(value, "municipios"), "Cantidad"]}
                 {...TOOLTIP_STYLES}
@@ -280,9 +280,9 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
           >
             <AreaChart data={temporalData} margin={{ top: 10, right: 16, left: 4, bottom: 8 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" strokeOpacity={0.25} />
-              <XAxis dataKey="label" tick={{ fontSize: 12 }} stroke="#64748b" />
+              <XAxis dataKey="label" tick={{ fontSize: 12, fill: "var(--foreground)" }} stroke="#64748b" />
               <YAxis
-                tick={{ fontSize: 11 }}
+                tick={{ fontSize: 11, fill: "var(--foreground)" }}
                 stroke="#64748b"
                 tickFormatter={(v: number) => (v >= 1000 ? `${Math.round(v / 1000)}k` : String(v))}
               />
@@ -294,11 +294,13 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
                 {...TOOLTIP_STYLES}
               />
               <Legend
-                formatter={(value) =>
-                  value === "todos"
-                    ? "Todos los satélites (549.042)"
-                    : "NPP-375 principal (174.835)"
-                }
+                formatter={(value) => (
+                  <span className="text-foreground">
+                    {value === "todos"
+                      ? "Todos los satélites (549.042)"
+                      : "NPP-375 principal (174.835)"}
+                  </span>
+                )}
                 wrapperStyle={{ fontSize: "12px" }}
               />
               {(temporalMode === "ambos" || temporalMode === "todos") && (
@@ -397,9 +399,9 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
               margin={{ top: 10, right: 16, left: 8, bottom: 10 }}
             >
               <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" strokeOpacity={0.25} />
-              <XAxis dataKey="departamento" tick={{ fontSize: 12 }} stroke="#64748b" />
+              <XAxis dataKey="departamento" tick={{ fontSize: 12, fill: "var(--foreground)" }} stroke="#64748b" />
               <YAxis
-                tick={{ fontSize: 11 }}
+                tick={{ fontSize: 11, fill: "var(--foreground)" }}
                 stroke="#64748b"
                 tickFormatter={(v: number) =>
                   deptMode === "focos" || deptMode === "poblacion"
@@ -427,7 +429,10 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
                 ]}
                 {...TOOLTIP_STYLES}
               />
-              <Legend wrapperStyle={{ fontSize: "12px" }} />
+              <Legend
+                wrapperStyle={{ fontSize: "12px" }}
+                formatter={(value) => <span className="text-foreground">{value}</span>}
+              />
 
               {deptMode === "focos" && (
                 <Bar
@@ -561,7 +566,7 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
               <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" strokeOpacity={0.25} />
               <XAxis
                 type="number"
-                tick={{ fontSize: 11 }}
+                tick={{ fontSize: 11, fill: "var(--foreground)" }}
                 stroke="#64748b"
                 tickFormatter={(v: number) => (v >= 1000 ? `${Math.round(v / 1000)}k` : String(v))}
               />
@@ -569,7 +574,7 @@ export function DashboardCharts({ stats }: DashboardChartsProps) {
                 type="category"
                 dataKey="satelite"
                 width={90}
-                tick={{ fontSize: 11 }}
+                tick={{ fontSize: 11, fill: "var(--foreground)" }}
                 stroke="#64748b"
               />
               <Tooltip

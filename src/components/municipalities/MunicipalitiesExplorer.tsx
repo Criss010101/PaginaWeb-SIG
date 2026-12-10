@@ -13,6 +13,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { TOOLTIP_STYLES } from "@/components/charts/tooltip-styles";
 import {
   ArrowDownUp,
   ArrowUpRight,
@@ -330,9 +331,9 @@ export function MunicipalitiesExplorer({ municipalities }: MunicipalitiesExplore
                   margin={{ top: 8, right: 12, left: 0, bottom: 8 }}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" strokeOpacity={0.25} />
-                  <XAxis dataKey="name" tick={{ fontSize: 11 }} stroke="#64748b" />
+                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: "var(--foreground)" }} stroke="#64748b" />
                   <YAxis
-                    tick={{ fontSize: 11 }}
+                    tick={{ fontSize: 11, fill: "var(--foreground)" }}
                     stroke="#64748b"
                     tickFormatter={(v: number) =>
                       compareMode === "poblacion" || compareMode === "focos"
@@ -342,14 +343,11 @@ export function MunicipalitiesExplorer({ municipalities }: MunicipalitiesExplore
                         : String(v)
                     }
                   />
-                  <Tooltip
-                    contentStyle={{
-                      borderRadius: "8px",
-                      borderColor: "#cbd5e1",
-                      fontSize: "12px",
-                    }}
+                  <Tooltip {...TOOLTIP_STYLES} />
+                  <Legend
+                    wrapperStyle={{ fontSize: "12px" }}
+                    formatter={(value) => <span className="text-foreground">{value}</span>}
                   />
-                  <Legend wrapperStyle={{ fontSize: "12px" }} />
                   {compareMode === "indices" && (
                     <>
                       <Bar dataKey="Índice riesgo" fill="#b91c1c" radius={[4, 4, 0, 0]} />
@@ -387,7 +385,7 @@ export function MunicipalitiesExplorer({ municipalities }: MunicipalitiesExplore
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   <tr>
-                    <td className="py-1.5 pr-2 text-slate-500">Nivel de riesgo</td>
+                    <td className="py-1.5 pr-2 text-slate-500 dark:text-slate-300">Nivel de riesgo</td>
                     {comparedList.map((m) => (
                       <td key={m.GEOCODE} className="py-1.5 pr-2">
                         <RiskBadge level={m.NIV_RIESGO} />
@@ -395,7 +393,7 @@ export function MunicipalitiesExplorer({ municipalities }: MunicipalitiesExplore
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-1.5 pr-2 text-slate-500">Índice de riesgo</td>
+                    <td className="py-1.5 pr-2 text-slate-500 dark:text-slate-300">Índice de riesgo</td>
                     {comparedList.map((m) => (
                       <td
                         key={m.GEOCODE}
@@ -411,7 +409,7 @@ export function MunicipalitiesExplorer({ municipalities }: MunicipalitiesExplore
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-1.5 pr-2 text-slate-500">Focos NPP-375</td>
+                    <td className="py-1.5 pr-2 text-slate-500 dark:text-slate-300">Focos NPP-375</td>
                     {comparedList.map((m) => (
                       <td
                         key={m.GEOCODE}
@@ -427,7 +425,7 @@ export function MunicipalitiesExplorer({ municipalities }: MunicipalitiesExplore
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-1.5 pr-2 text-slate-500">Densidad (focos/km²)</td>
+                    <td className="py-1.5 pr-2 text-slate-500 dark:text-slate-300">Densidad (focos/km²)</td>
                     {comparedList.map((m) => (
                       <td key={m.GEOCODE} className="py-1.5 pr-2 font-mono">
                         {formatNumberBo(m.DENS_FOCOS, 4)}
@@ -435,7 +433,7 @@ export function MunicipalitiesExplorer({ municipalities }: MunicipalitiesExplore
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-1.5 pr-2 text-slate-500">Población 2024</td>
+                    <td className="py-1.5 pr-2 text-slate-500 dark:text-slate-300">Población 2024</td>
                     {comparedList.map((m) => (
                       <td key={m.GEOCODE} className="py-1.5 pr-2 font-mono">
                         {formatNumberBo(Math.round(m.POB_2024))}
@@ -443,7 +441,7 @@ export function MunicipalitiesExplorer({ municipalities }: MunicipalitiesExplore
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-1.5 pr-2 text-slate-500">Vuln. habitacional</td>
+                    <td className="py-1.5 pr-2 text-slate-500 dark:text-slate-300">Vuln. habitacional</td>
                     {comparedList.map((m) => (
                       <td key={m.GEOCODE} className="py-1.5 pr-2 font-mono">
                         {formatNumberBo(m.PCT_VULN, 2)}%
@@ -451,7 +449,7 @@ export function MunicipalitiesExplorer({ municipalities }: MunicipalitiesExplore
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-1.5 pr-2 text-slate-500">Pobreza NBI</td>
+                    <td className="py-1.5 pr-2 text-slate-500 dark:text-slate-300">Pobreza NBI</td>
                     {comparedList.map((m) => (
                       <td key={m.GEOCODE} className="py-1.5 pr-2 font-mono">
                         {formatNumberBo(m.PCT_POBRE, 2)}%
