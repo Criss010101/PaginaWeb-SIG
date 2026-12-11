@@ -67,7 +67,7 @@ export function TopMunicipalitiesTable({ municipalities }: TopMunicipalitiesTabl
             Principales municipios según indicador y focos
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Valores originales de Municipios_Riesgo (343 municipios).
+            Valores originales de la capa de municipios de riesgo (343 municipios).
           </p>
         </div>
 

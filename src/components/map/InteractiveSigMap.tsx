@@ -157,11 +157,11 @@ function buildFillColorExpression(
 
 const VARIABLE_LABELS: Record<ChoroplethVariable, { title: string; unit: string }> = {
   NIV_RIESGO: { title: "Nivel de riesgo (original)", unit: "categoría" },
-  IND_RIESGO: { title: "Índice de riesgo (IND_RIESGO)", unit: "pts (0–100)" },
-  DENS_FOCOS: { title: "Densidad de focos (DENS_FOCOS)", unit: "focos/km²" },
-  PCT_VULN: { title: "Vulnerabilidad habitacional (PCT_VULN)", unit: "%" },
-  POB_2024: { title: "Población censal (POB_2024)", unit: "habitantes" },
-  PCT_POBRE: { title: "Pobreza NBI (PCT_POBRE)", unit: "%" },
+  IND_RIESGO: { title: "Índice de riesgo", unit: "pts (0–100)" },
+  DENS_FOCOS: { title: "Densidad de focos", unit: "focos/km²" },
+  PCT_VULN: { title: "Vulnerabilidad habitacional", unit: "%" },
+  POB_2024: { title: "Población censal", unit: "habitantes" },
+  PCT_POBRE: { title: "Pobreza NBI", unit: "%" },
 };
 
 export function InteractiveSigMap({ municipalities, rasterMetadata }: InteractiveSigMapProps) {
@@ -937,7 +937,7 @@ export function InteractiveSigMap({ municipalities, rasterMetadata }: Interactiv
                     1. Municipios de riesgo
                   </span>
                   <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                    343 polígonos · 46 atributos originales
+                    Muestra el mapa de Bolivia indicando qué tan alto o bajo es el riesgo en cada municipio
                   </span>
                 </span>
               </label>
@@ -977,7 +977,7 @@ export function InteractiveSigMap({ municipalities, rasterMetadata }: Interactiv
                     2. Municipios prioritarios
                   </span>
                   <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                    9 municipios independientes (contorno azul)
+                    Resalta con contorno azul los 9 municipios de atención prioritaria
                   </span>
                 </span>
               </label>
@@ -994,7 +994,7 @@ export function InteractiveSigMap({ municipalities, rasterMetadata }: Interactiv
                     3. Focos NPP-375 (principal)
                   </span>
                   <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                    174.835 puntos · clusters &lt; z9, puntos ≥ z9
+                    Muestra los focos de calor detectados por el satélite NPP-375
                   </span>
                 </span>
               </label>
@@ -1011,7 +1011,7 @@ export function InteractiveSigMap({ municipalities, rasterMetadata }: Interactiv
                     4. Todos los focos (14 satélites)
                   </span>
                   <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                    549.042 puntos · clusters &lt; z10, puntos ≥ z10
+                    Muestra los focos de calor de los 14 satélites
                   </span>
                 </span>
               </label>
@@ -1029,7 +1029,7 @@ export function InteractiveSigMap({ municipalities, rasterMetadata }: Interactiv
                       5. Raster Heatmap original
                     </span>
                     <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                      Heatmap_Bolivia1.tif (Albers SAD69 → Web)
+                      Imagen de la concentración de calor en todo el país
                     </span>
                   </span>
                 </label>
@@ -1068,7 +1068,7 @@ export function InteractiveSigMap({ municipalities, rasterMetadata }: Interactiv
                     6. Heatmap dinámico adicional
                   </span>
                   <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                    Capa complementaria desde puntos NPP-375
+                    Zonas de mayor concentración de focos, calculadas en vivo
                   </span>
                 </span>
               </label>
@@ -1155,7 +1155,7 @@ export function InteractiveSigMap({ municipalities, rasterMetadata }: Interactiv
             {layers.rasterHeatmap && (
               <div className="mt-2 space-y-1 border-t border-slate-100 pt-2 dark:border-slate-800">
                 <p className="font-medium text-slate-800 dark:text-slate-200">
-                  Raster Heatmap_Bolivia1.tif
+                  Ráster mapa de calor de Bolivia
                 </p>
                 <div className="h-2.5 w-full rounded bg-gradient-to-r from-yellow-200 via-orange-500 to-rose-900" />
                 <div className="flex justify-between font-mono text-[10px] text-slate-500">

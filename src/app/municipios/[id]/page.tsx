@@ -25,7 +25,7 @@ async function MunicipalityDetailContent({ params }: { params: Promise<{ id: str
           Municipio no encontrado
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          No existe ningún registro en <code className="font-mono">Municipios_Riesgo</code> con el
+          No existe ningún registro en <code className="font-mono">Municipios de riesgo</code> con el
           código geográfico <code className="font-mono">{id}</code>.
         </p>
         <Link

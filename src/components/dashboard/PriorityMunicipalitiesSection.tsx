@@ -67,7 +67,7 @@ export function PriorityMunicipalitiesSection({
               Municipios prioritarios ({sortedPriority.length} municipios)
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Capa independiente <code className="font-mono">Municipios_Prioritarios.shp</code>{" "}
+              Capa independiente <strong>Municipios prioritarios</strong>{" "}
               conservada íntegra con sus atributos originales.
             </p>
           </div>
