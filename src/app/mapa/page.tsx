@@ -6,7 +6,7 @@ import { getAllMunicipalities, getNationalStatistics } from "@/lib/data/server-l
 export const metadata: Metadata = {
   title: "Mapa interactivo",
   description:
-    "Visor cartográfico municipal de Bolivia con MapLibre GL JS, focos NPP-375, todos los satélites y raster Heatmap_Bolivia1.",
+    "Visor cartográfico municipal de Bolivia con MapLibre GL JS",
 };
 
 export default async function MapaPage() {

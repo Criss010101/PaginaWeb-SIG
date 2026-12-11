@@ -792,8 +792,8 @@ export function InteractiveSigMap({ municipalities, rasterMetadata }: Interactiv
             Visor cartográfico SIG Bolivia
           </h1>
           <p className="text-xs text-slate-600 sm:text-sm dark:text-slate-400">
-            Activa o desactiva independientemente las 6 capas: municipios de riesgo, prioritarios,
-            NPP-375, todos los focos, raster original y heatmap dinámico complementario.
+            Activa o desactiva independientemente las 6 capas: municipios de riesgo, prioritarios.
+          
           </p>
         </div>
 
